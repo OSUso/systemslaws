@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homeostasis Principle</title>
+<meta name="claude:search" content="An explainer page on the The Homeostasis Principle, law 3 of the 33 systems laws in The Grammar of Systems, applied to cybersecurity. It has a short summary, quotes from the book, a general explanation, the cybersecurity application, questions to ask about your own organisation, related laws and a source list. Styled as a clean technical essay on a green banner, with links to the series index and neighbouring laws.">
+<meta name="description" content="A system survives only while all of its essential variables stay within tolerable limits. In security, staying in range is active work: sense, compare, act and recover, fast enough for how quickly each variable can change.">
+<meta property="og:title" content="The Homeostasis Principle: systems thinking for cybersecurity">
+<meta property="og:description" content="A system survives only while all its vital signs stay within limits.">
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081022);--ink:light-dark(#0d1b3d,#e8eeff);--soft:light-dark(#4a5470,#a9b6d6);--mist:light-dark(#eaf0ff,#0e1a3a);--sig:#1f4fd8;--sigink:light-dark(#1f4fd8,#9db8ff);--onink:light-dark(#9db8ff,#1f4fd8);--warn:light-dark(#ffe5de,#3a160d);--red:#ff5a36;--line:light-dark(#d5def3,#1f2d55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:18px}h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 14px;max-width:68ch}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sig);color:#ffffff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kick{font-weight:600;margin-bottom:12px;color:#dbe5ff}
+.hero h1{font-size:clamp(40px,6vw,64px);margin-bottom:18px}
+.lead{font-family:"Space Grotesk",sans-serif;font-size:clamp(20px,2.3vw,26px);line-height:1.3;font-weight:500;max-width:30ch}
+.src{margin-top:14px;font-size:15px;color:#dbe5ff}
+.vit{background:#f5f8ff;color:#0b0b10;border-radius:14px;padding:clamp(16px,2.5vw,26px)}
+.vit h3{font-size:18px;margin-bottom:14px}
+.vr{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px;font-size:14px}
+.vr span{line-height:1.25}
+.gauge{position:relative;height:22px;background:#e2e7f3;border-radius:6px}
+.gauge .ok{position:absolute;top:0;bottom:0;background:#1f4fd8;opacity:.35;border-radius:6px}
+.gauge .m{position:absolute;top:-4px;width:6px;height:30px;border-radius:3px;background:#0b0b10;transform:translateX(-3px)}
+.vr.out .m{background:#ff5a36}
+.vr.out span{color:#c2361a;font-weight:600}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#4a4f57;margin-top:6px}
+.key i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.vr{grid-template-columns:minmax(0,1fr);gap:4px}}
+nav{border-bottom:1px solid var(--line);padding-block:12px}
+nav .wrap{display:flex;gap:22px;white-space:nowrap}
+nav a{color:var(--sigink);font-weight:600;text-decoration:none;flex:none;padding-block:10px}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <div class="kick">Systems law 3 of 33 · The Grammar of Systems</div>
+   <h1>The Homeostasis Principle</h1>
+   <p class="lead">A system survives only while all its vital signs stay within limits.</p>
+   <p class="src">Survival does not depend on doing everything well. It depends on keeping a few essential variables within their tolerable range, and on noticing and correcting quickly when one drifts out.</p>
+  </div>
+  <div class="vit" role="img" aria-label="Example vital-signs panel for an organisation's security. Each row shows a variable, a green tolerance band and a marker for the current value. Availability, data integrity, privileged accounts and backup recovery are inside their bands; critical vulnerability exposure is outside its band.">
+   <h3>Security vital signs</h3>
+   <div class="vr"><span>Critical service availability</span><div class="gauge"><div class="ok" style="left:62%;right:0"></div><div class="m" style="left:82%"></div></div></div>
+   <div class="vr"><span>Integrity of key data</span><div class="gauge"><div class="ok" style="left:70%;right:0"></div><div class="m" style="left:90%"></div></div></div>
+   <div class="vr out"><span>Exposed critical vulnerabilities</span><div class="gauge"><div class="ok" style="left:0;right:65%"></div><div class="m" style="left:58%"></div></div></div>
+   <div class="vr"><span>Standing privileged accounts</span><div class="gauge"><div class="ok" style="left:0;right:55%"></div><div class="m" style="left:30%"></div></div></div>
+   <div class="vr"><span>Time to restore from backup</span><div class="gauge"><div class="ok" style="left:0;right:40%"></div><div class="m" style="left:44%"></div></div></div>
+   <div class="key"><span><i style="background:#1f4fd8;opacity:.5"></i>tolerable range</span><span><i style="background:#ff5a36"></i>outside limits: act now</span><span>Illustrative values</span></div>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="Page navigation"><div class="wrap scroll"><a href="../index.html">← All 33 laws</a><a href="../viability/index.html">← Previous: Viability Principle</a><a href="../systems-stability/index.html">Next: Systems Stability Principle →</a><a href="#brief">In brief</a><a href="#quotes">From the book</a><a href="#law">Explained</a><a href="#cyber">In cybersecurity</a><a href="#questions">Questions to ask</a><a href="#related">Related laws</a><a href="#do">What to do</a><a href="#refs">Sources</a></div></nav>
+<style>
+nav{padding-inline:max(5vw,16px)}
+.brief{background:var(--bg);border-bottom:1px solid var(--line)}
+.brief h2{font-size:clamp(22px,2.6vw,28px)}
+.bl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 32px}
+.bl p{border-top:3px solid var(--sig);padding-top:12px;margin:0;font-size:17px;font-weight:600;line-height:1.45}
+.bl.b4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.bl.b4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.bl.b4{grid-template-columns:minmax(0,1fr)}}
+.ainote{font-size:14px;line-height:1.5;color:var(--soft);background:var(--mist);border-left:3px solid var(--sig);border-radius:6px;padding:10px 14px;margin:0 0 18px;max-width:72ch}
+.bl .bk{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sigink);margin-bottom:6px}
+.sechead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--sig);background:transparent;color:var(--sigink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover,.btn:focus-visible{background:var(--sig);color:#ffffff;outline:none}
+.qs{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.qs li{background:var(--mist);border-radius:12px;padding:16px 18px 16px 50px;position:relative;font-size:16px}
+.qs li::before{content:"?";position:absolute;left:16px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--sig);color:#ffffff;font:700 15px/24px "Space Grotesk",sans-serif;text-align:center}
+#practice{background:var(--mist)}
+.fw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
+.fw>div{background:var(--bg);border-radius:12px;padding:22px}
+.fw ul{list-style:none;margin:10px 0 0;padding:0}
+.fw li{display:grid;grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.fw li b{font-family:"Space Grotesk",sans-serif;color:var(--sigink);font-size:16px}
+.fw small{display:block;color:var(--soft);font-size:14px}
+.note{font-size:15px;color:var(--soft);margin-top:16px}
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.rel a,.rel div{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:12px;background:var(--mist);color:inherit;text-decoration:none;font-size:15px}
+.rel a{background:var(--ink);color:var(--bg)}
+.rel a:hover,.rel a:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.rel b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.rel span.n{font-weight:700;color:var(--soft)}.rel a span.n{color:var(--onink)}
+.rel em{font-style:normal;font-size:13px;color:var(--soft)}.rel a em{color:var(--onink)}
+.rrows{display:grid;gap:12px}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.rl{background:var(--ink);color:var(--bg);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.rl .n{font-weight:700;font-size:14px;color:var(--onink)}
+.rl b{font-family:"Space Grotesk",sans-serif;font-size:19px;line-height:1.2}
+.rl .lw{font-family:"Space Grotesk",sans-serif;font-size:15px;line-height:1.4;font-weight:500;opacity:.9}
+.rl a{color:var(--onink);font-size:14px;font-weight:600;text-decoration:none;margin-top:auto;min-height:24px}
+.rl a:hover,.rl a:focus-visible{text-decoration:underline}
+.rl em{font-style:normal;font-size:13px;opacity:.7;margin-top:auto}
+.rc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);background:var(--bg)}
+.rc>div{padding:18px 20px;font-size:15px;line-height:1.55}
+.rc i{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--sigink);margin-bottom:4px}
+.rc .df{background:var(--mist)}
+@media(max-width:820px){.rr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.rc{grid-template-columns:minmax(0,1fr)}}
+.relintro{max-width:70ch;margin:-6px 0 18px;color:var(--soft)}
+.rel .lk{display:block;line-height:1.5}
+.rel .lk i{display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.02em;opacity:.75;margin-bottom:1px}
+.rel .df{border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 22%,transparent);padding-top:8px;margin-top:2px}
+.rel em{margin-top:auto}
+.rel .lw{font-family:"Space Grotesk",sans-serif;font-size:15px;line-height:1.4;font-weight:500;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,currentColor 8%,transparent)}
+#refs ol{margin:0;padding-left:22px;display:grid;gap:10px;max-width:90ch;font-size:15px}
+#refs a{color:var(--sigink);overflow-wrap:anywhere}
+#refs h3{margin:28px 0 10px}
+footer{background:var(--mist);border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+footer p{font-size:15px;margin:0 0 8px}
+footer .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}footer .acts{justify-content:flex-start}}
+.ok{font-size:14px;color:var(--sigink);min-height:20px}
+</style>
+<section id="brief" class="band brief"><div class="wrap"><h2>In brief</h2><div class="bl b4"><p><span class="bk">The law</span>A system survives only while all of its essential variables stay within tolerable limits.</p><p><span class="bk">Everyday example</span>Your body survives by keeping temperature, blood sugar and oxygen within narrow limits, sensing and correcting all the time. A temperature that stays too high for too long is dangerous, however well everything else is working.</p><p><span class="bk">In cybersecurity</span>In security, staying in range is active work: sense, compare, act and recover, fast enough for how quickly each variable can change.</p><p><span class="bk">What to do</span>Name the few vital signs that decide survival, set explicit limits, and watch how long anything stays outside them.</p></div></div></section>
+
+
+<style>
+#quotes .q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+blockquote{margin:0;padding:20px 22px;background:var(--mist);border-radius:12px;font-size:17px}
+blockquote.big{grid-column:1/-1;background:var(--ink);color:var(--bg);font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:500}
+</style>
+<section id="quotes" class="band">
+ <div class="wrap">
+  <h2>From the book</h2>
+  <div class="q">
+   <blockquote class="big">“A system will be stable if all its key variables remain within their physiological limits.”</blockquote>
+   <blockquote>“A system survives only so long as all essential variables are maintained within their physiological limits.”</blockquote>
+  </div>
+  <p style="margin-top:16px;color:var(--soft);font-size:15px">Patrick Hoverstadt, <i>The Grammar of Systems: From Order to Chaos &amp; Back</i></p>
+ </div>
+</section>
+
+<style>
+#law{background:var(--mist)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 30px}
+.loop div{background:var(--bg);border-radius:12px;padding:16px 18px;font-size:15px;position:relative}
+.loop b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px;color:var(--sigink);margin-bottom:4px}
+@media(max-width:760px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.loop{grid-template-columns:minmax(0,1fr)}}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
+.pt{background:var(--bg);border-radius:12px;padding:20px}
+.pt p{font-size:16px;margin:0}
+</style>
+<section id="law" class="band">
+ <div class="wrap">
+  <h2>Survival means keeping the essentials in range</h2>
+  <div class="two">
+   <div>
+    <p>The word comes from physiology. Walter Cannon used “homeostasis” in the 1920s for the way the body keeps temperature, blood sugar and blood pressure within narrow limits whatever happens outside. The cybernetician W. Ross Ashby generalised it: every system that survives has <b>essential variables</b>, and it stays alive only while each of them stays inside its limits.</p>
+   </div>
+   <div>
+    <p>The principle is strict: <i>all</i> essential variables must stay in range. A body with perfect blood pressure still dies if its temperature goes too far. Being excellent on one dimension cannot make up for losing control of another.</p>
+   </div>
+  </div>
+  <div class="loop" aria-label="The homeostatic loop: sense, compare, act, recover">
+   <div><b>Sense</b>Something measures the essential variable.</div>
+   <div><b>Compare</b>The reading is checked against its limits.</div>
+   <div><b>Act</b>A response pushes the variable back towards its range.</div>
+   <div><b>Recover</b>The system settles, ready for the next disturbance.</div>
+  </div>
+  <div class="pts">
+   <div class="pt"><h3>Limits are ranges, not targets</h3><p>A system does not need to hold a perfect value. It needs to stay within a band it can tolerate. That leaves room to absorb disturbance without reacting to every small movement.</p></div>
+   <div class="pt"><h3>Stability needs feedback</h3><p>Staying in range is active work. It needs sensors, a sense of the limits and the capacity to respond. Without a working feedback loop, drift goes unnoticed until it is too late.</p></div>
+   <div class="pt"><h3>Time outside limits matters</h3><p>A short excursion can be survivable; a long one is not. How quickly the system notices and recovers is as important as where the limits are.</p></div>
+   <div class="pt"><h3>Knowing what is essential is the hard part</h3><p>Systems have many variables, and only a few decide survival. Watching the wrong ones gives a false sense of stability.</p></div>
+   <div class="pt"><h3>When regulation fails, the system must change</h3><p>Ashby called it ultrastability: if normal responses cannot bring a variable back, a viable system changes its own structure or rules until it can.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.map{display:grid;gap:10px;margin:24px 0 36px}
+.mr{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:14px;align-items:start;padding:14px 18px;border-radius:12px;background:var(--mist);font-size:16px}
+.mr b{font-family:"Space Grotesk",sans-serif;font-size:18px;color:var(--sigink)}
+@media(max-width:600px){.mr{grid-template-columns:minmax(0,1fr);gap:2px}}
+.cy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px}
+.cy h3{font-size:22px;margin-bottom:10px}
+.cy p{font-size:16px}
+</style>
+<section id="cyber" class="band">
+ <div class="wrap">
+  <h2>In cybersecurity: manage a few vital signs, not a list of controls</h2>
+  <p>An organisation’s security has its own essential variables, the conditions that must hold for the business to keep running and be trusted. Security operations is the homeostatic mechanism that keeps them in range. Each part of the principle has a direct counterpart.</p>
+  <div class="map">
+   <div class="mr"><b>Essential variables</b><span>Availability of critical services, integrity of key data, confidentiality of sensitive data, exposure of critical vulnerabilities, privileged access, configuration drift, the ability to detect and contain serious incidents, and the ability to recover.</span></div>
+   <div class="mr"><b>Limits</b><span>Risk appetite and tolerance statements, key risk indicators (KRIs), SLAs, and recovery time and recovery point objectives (RTO and RPO).</span></div>
+   <div class="mr"><b>Sense</b><span>SIEM, EDR, vulnerability scanning, cloud posture management, identity analytics, control testing.</span></div>
+   <div class="mr"><b>Compare</b><span>Alert rules, thresholds, KRI triggers, dashboards reviewed against tolerance.</span></div>
+   <div class="mr"><b>Act and recover</b><span>Incident response, automated remediation, patching, configuration management, access revocation, restoring from backup.</span></div>
+  </div>
+  <div class="cy">
+   <div>
+    <h3>All variables, not just the strong ones</h3>
+    <p>A business impact analysis applies the same idea: if one essential dependency fails, the whole system is affected. Strong perimeter defences do not compensate for backups that cannot be restored, and an excellent SOC does not compensate for unmanaged privileged accounts. Security has to keep every vital sign in range, which is why the weakest essential variable usually sets the real level of risk.</p>
+   </div>
+   <div>
+    <h3>Choosing the right variables is the hard part</h3>
+    <p>Metrics are often defined after a system is already live, chosen because they are easy to collect rather than because they decide survival. A better order is to start from the outcomes the organisation must protect, model the system, and then decide what to monitor. Be wary of averages: mean time to detect and respond can look healthy while hiding the one serious incident that mattered. Distributions, segmentation by incident type and links to decisions tell you far more.</p>
+   </div>
+   <div>
+    <h3>Time outside tolerance is the real damage</h3>
+    <p>Most incidents are brief excursions that monitoring and response pull back quickly. The danger is a variable that stays out of range for long. Ransomware is the clearest example: availability of core systems drops far below tolerance, and every day it stays there threatens the organisation’s survival. That is why detection speed, containment and tested recovery matter as much as prevention.</p>
+   </div>
+   <div>
+    <h3>Feedback has to be fast enough</h3>
+    <p>A monthly report cannot regulate a variable that can move in minutes. Each essential variable needs a feedback loop matched to how quickly it can change: real-time alerting for active attacks, daily or weekly tracking for exposure and drift, periodic review for risk tolerance itself.</p>
+   </div>
+   <div>
+    <h3>When normal controls fail, change mode</h3>
+    <p>Ashby’s ultrastability describes what a mature organisation does in a major incident. When routine responses cannot restore a variable, it switches structure: crisis management takes over, business continuity plans activate, and decision rights change. Afterwards, lessons learned change the controls themselves, so the system is better able to stay in range next time.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="questions" class="band"><div class="wrap"><div class="sechead"><h2>Questions to ask about your organisation</h2><div><button class="btn" id="copyq" type="button">Copy the questions</button><div class="ok" id="qok" aria-live="polite"></div></div></div><ol class="qs"><li>What are our five to eight essential security variables, and who owns each one?</li><li>Is each tied to an explicit limit in our risk appetite or tolerance?</li><li>Which of our metrics are reported regularly but never change a decision?</li><li>How quickly would we notice each variable leaving its range, and how quickly could we bring it back?</li><li>Have we actually restored critical systems from backup within our recovery objectives?</li><li>When routine responses fail, who takes over and how do decision rights change?</li></ol></div></section>
+<section id="related" class="band"><div class="wrap"><h2>Related laws</h2><p class="relintro">Some of these laws can sound alike. Each row shows how the law connects to the Homeostasis Principle, and what it adds that this one does not. The closest come first.</p><div class="rrows"><article class="rr"><div class="rl"><span class="n">Law 26</span><b>Steady State Principle</b><span class="lw">“Stability of the system depends on the level of stability of its sub-systems and vice versa.”</span><a href="../steady-state/index.html">Read the explainer →</a></div><div class="rc"><div><i>Connection</i>Both are about a system staying stable.</div><div class="df"><i>The difference</i>Homeostasis is about keeping key variables within limits. Steady State is about how the stability of the whole and its parts depend on each other.</div></div></article><article class="rr"><div class="rl"><span class="n">Law 7</span><b>2nd Circular Causality Principle</b><span class="lw">“Negative feedback drives stability.”</span><a href="../circular-causality-2/index.html">Read the explainer →</a></div><div class="rc"><div><i>Connection</i>Both rely on correction.</div><div class="df"><i>The difference</i>Homeostasis says what must be kept in range. The 2nd Circular Causality Principle is the mechanism, negative feedback, that keeps it there.</div></div></article><article class="rr"><div class="rl"><span class="n">Law 4</span><b>Systems Stability Principle</b><span class="lw">“Systems are patterns that are recognizable over several observations.”</span><a href="../systems-stability/index.html">Read the explainer →</a></div><div class="rc"><div><i>Connection</i>Both concern stability.</div><div class="df"><i>The difference</i>Homeostasis is about essential variables staying in range. Systems Stability is about a pattern lasting long enough to be recognised as a system at all.</div></div></article><article class="rr"><div class="rl"><span class="n">Law 29</span><b>Relaxation Time Principle</b><span class="lw">“A system that is repeatedly shocked at shorter intervals than its recovery time may never stabilize.”</span><a href="../relaxation-time/index.html">Read the explainer →</a></div><div class="rc"><div><i>Connection</i>Both involve recovery after disturbance.</div><div class="df"><i>The difference</i>Homeostasis asks whether variables return to their limits. Relaxation Time asks whether there is enough time between shocks for them to do so.</div></div></article></div></div></section>
+<style>
+#do{background:var(--ink);color:var(--bg)}
+#do ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+#do li{border-top:3px solid var(--onink);padding-top:12px;font-size:16px}
+.short{margin-top:40px;font-family:"Space Grotesk",sans-serif;font-size:clamp(20px,2.4vw,28px);line-height:1.3;max-width:46ch}
+.short b{color:var(--onink)}
+</style>
+<section id="do" class="band">
+ <div class="wrap">
+  <h2>What to do with it</h2>
+  <ol>
+   <li>Name the handful of essential variables that decide whether the business survives and is trusted, starting from outcomes, not from available data.</li>
+   <li>Set explicit limits for each, tied to risk appetite and tolerance, so everyone knows when a variable is out of range.</li>
+   <li>Give each variable a feedback loop that is fast enough for how quickly it can change.</li>
+   <li>Measure time outside tolerance and time to recover, not only whether a breach occurred.</li>
+   <li>Plan and rehearse how the organisation changes mode when routine responses are not enough.</li>
+  </ol>
+  <p class="short">Security is not the sum of its controls. It is <b>keeping a few vital signs within limits, and noticing and correcting fast when one slips.</b></p>
+ </div>
+</section>
+
+<section id="refs" class="band"><div class="wrap"><h2>Sources and references</h2><p class="ainote">These references were compiled with the help of AI. They have been reviewed, but some details, such as page numbers, editions or links, may be inaccurate. Please check a source before you rely on or cite it.</p><ol><li>Hoverstadt, P. (2022). <i>The Grammar of Systems: From Order to Chaos &amp; Back.</i> SCiO Publications. ISBN 979-8414307754. (A second edition, <i>The Grammar of Systems II</i>, followed in 2025.) <a href="https://www.systemspractice.org/resources/grammar-systems-order-chaos-back">https://www.systemspractice.org/resources/grammar-systems-order-chaos-back</a></li><li>Cannon, W. B. (1932). <i>The Wisdom of the Body.</i> New York: W. W. Norton. (Cannon introduced the term “homeostasis” in 1926.)</li><li>Ashby, W. R. (1952). <i>Design for a Brain.</i> London: Chapman &amp; Hall.</li><li>Ashby, W. R. (1956). <i>An Introduction to Cybernetics.</i> London: Chapman &amp; Hall.</li></ol><h3>Further reading</h3><ol><li>Salah, O. (2022). Cybersecurity Lessons from “The Grammar of Systems” (Part 1 of 3). LinkedIn. <a href="https://www.linkedin.com/pulse/cybersecurity-lessons-from-grammar-systems-order-chaos-osama-salah/">https://www.linkedin.com/pulse/cybersecurity-lessons-from-grammar-systems-order-chaos-osama-salah/</a></li><li>Salah, O. (2026). Metrics Without Context: How MTTD and MTTR Obscure Incident Response Performance. LinkedIn. <a href="https://www.linkedin.com/pulse/metrics-without-context-how-mttd-mttr-obscure-incident-osama-salah-5bvlf">https://www.linkedin.com/pulse/metrics-without-context-how-mttd-mttr-obscure-incident-osama-salah-5bvlf</a></li></ol></div></section>
+<footer class="band"><div class="wrap"><div><p><b>By Osama Salah.</b> Part of a series applying the 33 systems laws and principles from Patrick Hoverstadt’s <i>The Grammar of Systems</i> to cybersecurity.</p><p>The quotations under “From the book” are taken from Patrick Hoverstadt’s <i>The Grammar of Systems</i> (SCiO Publications, 2022). They are used here only to comment on and discuss the book, and all rights in them remain with the author and publisher. Other quoted sources are credited where they appear; everything else on this page is the series’ own commentary.</p></div><div><div class="acts"><a class="btn" href="../index.html">All 33 laws</a><button class="btn" id="copylink" type="button" data-url="../homeostasis/index.html">Copy link</button><a class="btn" data-share href="https://www.linkedin.com/sharing/share-offsite/">Share on LinkedIn</a></div><div class="ok" id="lok" aria-live="polite" style="text-align:end"></div></div></div></footer>
+<script>
+{
+ const say=(id,msg)=>{const el=document.getElementById(id);if(el){el.textContent=msg;setTimeout(()=>{el.textContent=''},2500)}};
+ const copy=async(text,id)=>{try{await navigator.clipboard.writeText(text);say(id,'Copied')}catch(e){say(id,'Copy was blocked: select the text and copy it manually')}};
+ const qb=document.getElementById('copyq');
+ if(qb)qb.addEventListener('click',()=>{const t=[...document.querySelectorAll('#questions li')].map((li,i)=>(i+1)+'. '+li.textContent).join('\n');copy(t,'qok')});
+ const lb=document.getElementById('copylink');
+ if(lb)lb.addEventListener('click',()=>copy(lb.dataset.url,'lok'));
+}
+</script>
+<script>
+(()=>{const here=location.href.split('#')[0];
+ const lb=document.getElementById('copylink'); if(lb) lb.dataset.url=here;
+ document.querySelectorAll('a[data-share]').forEach(a=>{a.href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(here)});
+})();
+</script>
+</body>
+</html>

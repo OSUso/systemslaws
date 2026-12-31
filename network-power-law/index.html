@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Power Law</title>
+<meta name="claude:search" content="An explainer page on the The Network Power Law, law 9 of the 33 systems laws in The Grammar of Systems, applied to cybersecurity. It has a short summary, quotes from the book, a general explanation, the cybersecurity application, questions to ask about your own organisation, related laws and a source list. Styled as a clean technical essay on a green banner, with links to the series index and neighbouring laws.">
+<meta name="description" content="As elements are added, the possible connections between them grow much faster than the elements themselves. In security, each new user, supplier, service or tool multiplies the paths that must be understood and defended.">
+<meta property="og:title" content="The Network Power Law: systems thinking for cybersecurity">
+<meta property="og:description" content="Complexity grows much faster than the number of parts.">
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081022);--ink:light-dark(#0d1b3d,#e8eeff);--soft:light-dark(#4a5470,#a9b6d6);--mist:light-dark(#eaf0ff,#0e1a3a);--sig:#1f4fd8;--sigink:light-dark(#1f4fd8,#9db8ff);--onink:light-dark(#9db8ff,#1f4fd8);--warn:light-dark(#ffe5de,#3a160d);--line:light-dark(#d5def3,#1f2d55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:18px}h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 14px;max-width:68ch}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sig);color:#ffffff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kick{font-weight:600;margin-bottom:12px;color:#dbe5ff}
+.hero h1{font-size:clamp(40px,6vw,64px);margin-bottom:18px}
+.lead{font-family:"Space Grotesk",sans-serif;font-size:clamp(20px,2.3vw,26px);line-height:1.3;font-weight:500;max-width:30ch}
+.src{margin-top:14px;font-size:15px;color:#dbe5ff}
+.fig{background:#f5f8ff;border-radius:14px;padding:10px;margin:0}
+.fig svg{display:block;width:100%;height:auto}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+nav{border-bottom:1px solid var(--line);padding-block:12px}
+nav .wrap{display:flex;gap:22px;white-space:nowrap}
+nav a{color:var(--sigink);font-weight:600;text-decoration:none;flex:none;padding-block:10px}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <div class="kick">Systems law 9 of 33 · The Grammar of Systems</div>
+   <h1>The Network Power Law</h1>
+   <p class="lead">Complexity grows much faster than the number of parts.</p>
+   <p class="src">Add elements to a system and the possible connections between them multiply.</p>
+  </div>
+  <figure class="fig"><svg viewBox="0 0 560 380" role="img" aria-label="Three networks of 3, 5 and 8 fully connected nodes, showing 3, 10 and 28 connections respectively."><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f4fd8"/></marker><marker id="ahv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff5a36"/></marker></defs><rect width="560" height="380" rx="10" fill="#e8eeff"/><line x1="95.0" y1="115.0" x2="155.6" y2="220.0" stroke="#1f4fd8" stroke-opacity=".55" stroke-width="1.6"/><line x1="95.0" y1="115.0" x2="34.4" y2="220.0" stroke="#1f4fd8" stroke-opacity=".55" stroke-width="1.6"/><line x1="155.6" y1="220.0" x2="34.4" y2="220.0" stroke="#1f4fd8" stroke-opacity=".55" stroke-width="1.6"/><circle cx="95.0" cy="115.0" r="8" fill="#0d1b3d"/><circle cx="155.6" cy="220.0" r="8" fill="#0d1b3d"/><circle cx="34.4" cy="220.0" r="8" fill="#0d1b3d"/><text x="95" y="290" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#0d1b3d" text-anchor="middle">3 parts</text><text x="95" y="312" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#163a9e" text-anchor="middle">3 connections</text><line x1="280.0" y1="115.0" x2="346.6" y2="163.4" stroke="#1f4fd8" stroke-opacity=".55" stroke-width="1.6"/><line x1="280.0" y1="115.0" x2="321.1" y2="241.6" stroke="#1f4fd8" stroke-opacity=".55" stroke-width="1.6"/><line x1="280.0" y1="115.0" x2="238.9" y2="241.6" stroke="#1f4fd8" stroke-opacity=".55" stroke-width="1.6"/><line x1="280.0" y1="115.0" x2="213.4" y2="163.4" stroke="#1f4fd8" stroke-opacity=".55" stroke-width="1.6"/><line x1="346.6" y1="163.4" x2="321.1" y2="241.6" stroke="#1f4fd8" stroke-opacity=".55" stroke-width="1.6"/><line x1="346.6" y1="163.4" x2="238.9" y2="241.6" stroke="#1f4fd8" stroke-opacity=".55" stroke-width="1.6"/><line x1="346.6" y1="163.4" x2="213.4" y2="163.4" stroke="#1f4fd8" stroke-opacity=".55" stroke-width="1.6"/><line x1="321.1" y1="241.6" x2="238.9" y2="241.6" stroke="#1f4fd8" stroke-opacity=".55" stroke-width="1.6"/><line x1="321.1" y1="241.6" x2="213.4" y2="163.4" stroke="#1f4fd8" stroke-opacity=".55" stroke-width="1.6"/><line x1="238.9" y1="241.6" x2="213.4" y2="163.4" stroke="#1f4fd8" stroke-opacity=".55" stroke-width="1.6"/><circle cx="280.0" cy="115.0" r="8" fill="#0d1b3d"/><circle cx="346.6" cy="163.4" r="8" fill="#0d1b3d"/><circle cx="321.1" cy="241.6" r="8" fill="#0d1b3d"/><circle cx="238.9" cy="241.6" r="8" fill="#0d1b3d"/><circle cx="213.4" cy="163.4" r="8" fill="#0d1b3d"/><text x="280" y="290" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#0d1b3d" text-anchor="middle">5 parts</text><text x="280" y="312" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#163a9e" text-anchor="middle">10 connections</text><line x1="465.0" y1="115.0" x2="514.5" y2="135.5" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="465.0" y1="115.0" x2="535.0" y2="185.0" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="465.0" y1="115.0" x2="514.5" y2="234.5" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="465.0" y1="115.0" x2="465.0" y2="255.0" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="465.0" y1="115.0" x2="415.5" y2="234.5" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="465.0" y1="115.0" x2="395.0" y2="185.0" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="465.0" y1="115.0" x2="415.5" y2="135.5" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="514.5" y1="135.5" x2="535.0" y2="185.0" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="514.5" y1="135.5" x2="514.5" y2="234.5" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="514.5" y1="135.5" x2="465.0" y2="255.0" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="514.5" y1="135.5" x2="415.5" y2="234.5" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="514.5" y1="135.5" x2="395.0" y2="185.0" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="514.5" y1="135.5" x2="415.5" y2="135.5" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="535.0" y1="185.0" x2="514.5" y2="234.5" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="535.0" y1="185.0" x2="465.0" y2="255.0" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="535.0" y1="185.0" x2="415.5" y2="234.5" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="535.0" y1="185.0" x2="395.0" y2="185.0" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="535.0" y1="185.0" x2="415.5" y2="135.5" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="514.5" y1="234.5" x2="465.0" y2="255.0" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="514.5" y1="234.5" x2="415.5" y2="234.5" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="514.5" y1="234.5" x2="395.0" y2="185.0" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="514.5" y1="234.5" x2="415.5" y2="135.5" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="465.0" y1="255.0" x2="415.5" y2="234.5" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="465.0" y1="255.0" x2="395.0" y2="185.0" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="465.0" y1="255.0" x2="415.5" y2="135.5" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="415.5" y1="234.5" x2="395.0" y2="185.0" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="415.5" y1="234.5" x2="415.5" y2="135.5" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><line x1="395.0" y1="185.0" x2="415.5" y2="135.5" stroke="#ff5a36" stroke-opacity=".55" stroke-width="1.6"/><circle cx="465.0" cy="115.0" r="8" fill="#0d1b3d"/><circle cx="514.5" cy="135.5" r="8" fill="#0d1b3d"/><circle cx="535.0" cy="185.0" r="8" fill="#0d1b3d"/><circle cx="514.5" cy="234.5" r="8" fill="#0d1b3d"/><circle cx="465.0" cy="255.0" r="8" fill="#0d1b3d"/><circle cx="415.5" cy="234.5" r="8" fill="#0d1b3d"/><circle cx="395.0" cy="185.0" r="8" fill="#0d1b3d"/><circle cx="415.5" cy="135.5" r="8" fill="#0d1b3d"/><text x="465" y="290" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#0d1b3d" text-anchor="middle">8 parts</text><text x="465" y="312" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#c2361a" text-anchor="middle">28 connections</text><text x="280" y="50" font-family="Inter,sans-serif" font-size="16" font-weight="700" fill="#0d1b3d" text-anchor="middle">Connections grow much faster than parts</text></svg></figure>
+ </div>
+</header>
+
+<nav aria-label="Page navigation"><div class="wrap scroll"><a href="../index.html">← All 33 laws</a><a href="../law-of-crossing/index.html">← Previous: Law of Crossing</a><a href="../system-survival/index.html">Next: System Survival Theorem →</a><a href="#brief">In brief</a><a href="#quotes">From the book</a><a href="#law">Explained</a><a href="#cyber">In cybersecurity</a><a href="#questions">Questions to ask</a><a href="#related">Related laws</a><a href="#do">What to do</a><a href="#refs">Sources</a></div></nav>
+<style>
+nav{padding-inline:max(5vw,16px)}
+.brief{background:var(--bg);border-bottom:1px solid var(--line)}
+.brief h2{font-size:clamp(22px,2.6vw,28px)}
+.bl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 32px}
+.bl p{border-top:3px solid var(--sig);padding-top:12px;margin:0;font-size:17px;font-weight:600;line-height:1.45}
+.bl.b4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.bl.b4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.bl.b4{grid-template-columns:minmax(0,1fr)}}
+.ainote{font-size:14px;line-height:1.5;color:var(--soft);background:var(--mist);border-left:3px solid var(--sig);border-radius:6px;padding:10px 14px;margin:0 0 18px;max-width:72ch}
+.bl .bk{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sigink);margin-bottom:6px}
+.sechead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--sig);background:transparent;color:var(--sigink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover,.btn:focus-visible{background:var(--sig);color:#ffffff;outline:none}
+.qs{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.qs li{background:var(--mist);border-radius:12px;padding:16px 18px 16px 50px;position:relative;font-size:16px}
+.qs li::before{content:"?";position:absolute;left:16px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--sig);color:#ffffff;font:700 15px/24px "Space Grotesk",sans-serif;text-align:center}
+#practice{background:var(--mist)}
+.fw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
+.fw>div{background:var(--bg);border-radius:12px;padding:22px}
+.fw ul{list-style:none;margin:10px 0 0;padding:0}
+.fw li{display:grid;grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.fw li b{font-family:"Space Grotesk",sans-serif;color:var(--sigink);font-size:16px}
+.fw small{display:block;color:var(--soft);font-size:14px}
+.note{font-size:15px;color:var(--soft);margin-top:16px}
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.rel a,.rel div{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:12px;background:var(--mist);color:inherit;text-decoration:none;font-size:15px}
+.rel a{background:var(--ink);color:var(--bg)}
+.rel a:hover,.rel a:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.rel b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.rel span.n{font-weight:700;color:var(--soft)}.rel a span.n{color:var(--onink)}
+.rel em{font-style:normal;font-size:13px;color:var(--soft)}.rel a em{color:var(--onink)}
+.rrows{display:grid;gap:12px}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.rl{background:var(--ink);color:var(--bg);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.rl .n{font-weight:700;font-size:14px;color:var(--onink)}
+.rl b{font-family:"Space Grotesk",sans-serif;font-size:19px;line-height:1.2}
+.rl .lw{font-family:"Space Grotesk",sans-serif;font-size:15px;line-height:1.4;font-weight:500;opacity:.9}
+.rl a{color:var(--onink);font-size:14px;font-weight:600;text-decoration:none;margin-top:auto;min-height:24px}
+.rl a:hover,.rl a:focus-visible{text-decoration:underline}
+.rl em{font-style:normal;font-size:13px;opacity:.7;margin-top:auto}
+.rc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);background:var(--bg)}
+.rc>div{padding:18px 20px;font-size:15px;line-height:1.55}
+.rc i{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--sigink);margin-bottom:4px}
+.rc .df{background:var(--mist)}
+@media(max-width:820px){.rr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.rc{grid-template-columns:minmax(0,1fr)}}
+.relintro{max-width:70ch;margin:-6px 0 18px;color:var(--soft)}
+.rel .lk{display:block;line-height:1.5}
+.rel .lk i{display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.02em;opacity:.75;margin-bottom:1px}
+.rel .df{border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 22%,transparent);padding-top:8px;margin-top:2px}
+.rel em{margin-top:auto}
+.rel .lw{font-family:"Space Grotesk",sans-serif;font-size:15px;line-height:1.4;font-weight:500;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,currentColor 8%,transparent)}
+#refs ol{margin:0;padding-left:22px;display:grid;gap:10px;max-width:90ch;font-size:15px}
+#refs a{color:var(--sigink);overflow-wrap:anywhere}
+#refs h3{margin:28px 0 10px}
+footer{background:var(--mist);border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+footer p{font-size:15px;margin:0 0 8px}
+footer .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}footer .acts{justify-content:flex-start}}
+.ok{font-size:14px;color:var(--sigink);min-height:20px}
+</style>
+<section id="brief" class="band brief"><div class="wrap"><h2>In brief</h2><div class="bl b4"><p><span class="bk">The law</span>As elements are added, the possible connections between them grow much faster than the elements themselves.</p><p><span class="bk">Everyday example</span>Three friends can have 3 different one-to-one conversations; ten friends can have 45. That is why a dinner for ten is much harder to manage than a dinner for three.</p><p><span class="bk">In cybersecurity</span>In security, each new user, supplier, service or tool multiplies the paths that must be understood and defended.</p><p><span class="bk">What to do</span>Simplicity, consolidation and structured connections are some of the most effective ways to keep that complexity under control.</p></div></div></section>
+
+
+<style>
+#quotes .q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+blockquote{margin:0;padding:20px 22px;background:var(--mist);border-radius:12px;font-size:17px}
+blockquote.big{grid-column:1/-1;background:var(--ink);color:var(--bg);font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:500}
+</style>
+<section id="quotes" class="band">
+ <div class="wrap">
+  <h2>From the book</h2>
+  <div class="q">
+   <blockquote class="big">“Structural complexity goes up exponentially with the number of elements.”</blockquote>
+   <blockquote>“Metcalf’s law states that the utility of a network is equal to the square number of its users. More broadly in systems the Network Power Law points to the exponential nature of much of complexity.”</blockquote>
+  </div>
+  <p style="margin-top:16px;color:var(--soft);font-size:15px">Patrick Hoverstadt, <i>The Grammar of Systems: From Order to Chaos &amp; Back</i></p>
+ </div>
+</section>
+
+<style>
+#law{background:var(--mist)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;margin-top:28px}
+.pt{background:var(--bg);border-radius:12px;padding:20px}
+.pt p{font-size:16px;margin:0}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:24px}
+.vs div{border-radius:12px;padding:16px 18px;font-size:16px}
+.vs b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px;margin-bottom:4px}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="law" class="band">
+ <div class="wrap">
+  <h2>Each new part connects to all the others</h2>
+  <div class="two"><div><p>Metcalfe’s Law, from Ethernet pioneer Robert Metcalfe, says a network’s value grows roughly with the square of its users, because each new user can connect to all the existing ones. Fred Brooks made the same point about teams: n people have n(n−1)/2 possible communication paths.</p><p>Hoverstadt generalises it: structural complexity rises much faster than the number of elements.</p></div><div><p>The same arithmetic that makes networks valuable makes them hard to manage. Three parts have three connections; eight parts have twenty-eight. Each connection is a potential dependency, interaction or failure path.</p><p>Doubling the size of a system does not double its complexity. It can quadruple it.</p></div></div>
+  
+  <div class="pts"><div class="pt"><h3>Value and complexity grow together</h3><p>The connections that create value are the same ones that create complexity and risk.</p></div><div class="pt"><h3>Growth hides the curve</h3><p>Each addition looks small, but the total complexity climbs steeply.</p></div><div class="pt"><h3>Structure tames the curve</h3><p>Grouping parts into sub-systems limits how many connections are active.</p></div><div class="pt"><h3>Simplicity is a strategy</h3><p>Removing parts removes far more connections than it seems to.</p></div></div>
+ </div>
+</section>
+
+<style>
+.cy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px;margin-top:28px}
+.cy h3{font-size:22px;margin-bottom:10px}
+.cy p{font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:22px 0 30px}
+.steps div{border-radius:12px;padding:14px 16px;font-size:15px;background:var(--mist)}
+.steps b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;color:var(--sigink);margin-bottom:2px}
+</style>
+<section id="cyber" class="band">
+ <div class="wrap">
+  <h2>In cybersecurity: every addition multiplies the attack surface</h2>
+  <p>Organisations add users, customers, partners, cloud services, integrations, devices and technologies continuously. Each looks like a small change, but security has to manage the connections between all of them, and those grow much faster than the count.</p>
+  
+  
+  <div class="cy"><div><h3>Integrations multiply paths</h3><p>Every new SaaS application, API or data feed connects to identity, data and other services. Attackers look for the one path between them nobody thought about.</p></div><div><h3>Suppliers bring their networks with them</h3><p>A third party connects you not only to itself but to its own suppliers, tools and staff, expanding your effective network far beyond what appears on a contract list.</p></div><div><h3>Tool sprawl adds complexity to defence</h3><p>Each new security tool needs integration, tuning, data flows and skilled people. Beyond a point, adding tools makes the defence harder to operate, not stronger.</p></div><div><h3>Flat networks are the worst case</h3><p>When everything can talk to everything, the number of possible paths is at its maximum. Segmentation and brokered connections cut the active connections dramatically.</p></div><div><h3>Keep it simple, on purpose</h3><p>Avoiding unnecessary complexity is one of the most effective security measures available: retire unused systems, consolidate tools and decline integrations that add little value.</p></div></div>
+ </div>
+</section>
+
+<section id="questions" class="band"><div class="wrap"><div class="sechead"><h2>Questions to ask about your organisation</h2><div><button class="btn" id="copyq" type="button">Copy the questions</button><div class="ok" id="qok" aria-live="polite"></div></div></div><ol class="qs"><li>How many integrations and data flows connect our critical systems, and do we know them all?</li><li>Which systems, accounts or tools could we retire without losing anything that matters?</li><li>How many security tools do we run, and how many are fully operated?</li><li>Where are our networks or systems still flat, with everything able to reach everything?</li><li>Which suppliers connect us to further parties we have not assessed?</li><li>Is simplicity a stated principle in our architecture decisions?</li></ol></div></section>
+<section id="related" class="band"><div class="wrap"><h2>Related laws</h2><p class="relintro">Some of these laws can sound alike. Each row shows how the law connects to the Network Power Law, and what it adds that this one does not. The closest come first.</p><div class="rrows"><article class="rr"><div class="rl"><span class="n">Law 17</span><b>Complexity Instability Principle</b><span class="lw">“systems with too many active dependencies between their parts tend to become incipiently unstable.”</span><a href="../complexity-instability/index.html">Read the explainer →</a></div><div class="rc"><div><i>Connection</i>Both are about the cost of connections.</div><div class="df"><i>The difference</i>The Network Power Law says connections grow much faster than parts. Complexity Instability says too many active dependencies make the system unstable.</div></div></article><article class="rr"><div class="rl"><span class="n">Law 30</span><b>Scaling Stasis Principle</b><span class="lw">“The more complex a system is, the more constraints it has.”</span><a href="../scaling-stasis/index.html">Read the explainer →</a></div><div class="rc"><div><i>Connection</i>Both are about growth.</div><div class="df"><i>The difference</i>The Network Power Law is about complexity rising with size. Scaling Stasis adds the consequence: larger systems face more constraints and adapt more slowly.</div></div></article><article class="rr"><div class="rl"><span class="n">Law 24</span><b>Root Structuring Theorem</b><span class="lw">“Structuring a system to have the same number of sub-systems at each level reduces its complexity.”</span><a href="../root-structuring/index.html">Read the explainer →</a></div><div class="rc"><div><i>Connection</i>Both are about structure and complexity.</div><div class="df"><i>The difference</i>The Network Power Law describes the problem. Root Structuring offers a remedy: grouping parts into balanced sub-systems cuts the connections.</div></div></article><article class="rr"><div class="rl"><span class="n">Law 5</span><b>Law of Requisite Variety</b><span class="lw">“How well any system manages depends on how well it matches the variety it faces.”</span><a href="../requisite-variety/index.html">Read the explainer →</a></div><div class="rc"><div><i>Connection</i>Both concern variety.</div><div class="df"><i>The difference</i>The Network Power Law explains why complexity, and so variety, grows. Requisite Variety says how much variety you need to manage it.</div></div></article></div></div></section>
+<style>
+#do{background:var(--ink);color:var(--bg)}
+#do ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+#do li{border-top:3px solid var(--onink);padding-top:12px;font-size:16px}
+.short{margin-top:40px;font-family:"Space Grotesk",sans-serif;font-size:clamp(20px,2.4vw,28px);line-height:1.3;max-width:46ch}
+.short b{color:var(--onink)}
+</style>
+<section id="do" class="band">
+ <div class="wrap">
+  <h2>What to do with it</h2>
+  <ol><li>Count connections, not just assets, when you assess exposure.</li><li>Retire unused systems, accounts and integrations regularly.</li><li>Route connections through brokers, gateways or platforms rather than point to point.</li><li>Weigh the complexity a new tool adds against the protection it provides.</li><li>Make simplicity an explicit design principle for architecture and process.</li></ol>
+  <p class="short">Every part you add connects to every part you have. <b>Keep the number of parts and active connections as small as the job allows.</b></p>
+ </div>
+</section>
+
+<section id="refs" class="band"><div class="wrap"><h2>Sources and references</h2><p class="ainote">These references were compiled with the help of AI. They have been reviewed, but some details, such as page numbers, editions or links, may be inaccurate. Please check a source before you rely on or cite it.</p><ol><li>Hoverstadt, P. (2022). <i>The Grammar of Systems: From Order to Chaos &amp; Back.</i> SCiO Publications. ISBN 979-8414307754. (A second edition, <i>The Grammar of Systems II</i>, followed in 2025.) <a href="https://www.systemspractice.org/resources/grammar-systems-order-chaos-back">https://www.systemspractice.org/resources/grammar-systems-order-chaos-back</a></li><li>Gilder, G. (1993). Metcalfe’s Law and Legacy. <i>Forbes ASAP</i>, 13 September 1993.</li><li>Brooks, F. P. (1975). <i>The Mythical Man-Month: Essays on Software Engineering.</i> Reading, MA: Addison-Wesley.</li></ol><h3>Further reading</h3><ol><li>Salah, O. (2022). Cybersecurity Lessons from “The Grammar of Systems” (Part 1 of 3). LinkedIn. <a href="https://www.linkedin.com/pulse/cybersecurity-lessons-from-grammar-systems-order-chaos-osama-salah/">https://www.linkedin.com/pulse/cybersecurity-lessons-from-grammar-systems-order-chaos-osama-salah/</a></li></ol></div></section>
+<footer class="band"><div class="wrap"><div><p><b>By Osama Salah.</b> Part of a series applying the 33 systems laws and principles from Patrick Hoverstadt’s <i>The Grammar of Systems</i> to cybersecurity.</p><p>The quotations under “From the book” are taken from Patrick Hoverstadt’s <i>The Grammar of Systems</i> (SCiO Publications, 2022). They are used here only to comment on and discuss the book, and all rights in them remain with the author and publisher. Other quoted sources are credited where they appear; everything else on this page is the series’ own commentary.</p></div><div><div class="acts"><a class="btn" href="../index.html">All 33 laws</a><button class="btn" id="copylink" type="button" data-url="../network-power-law/index.html">Copy link</button><a class="btn" data-share href="https://www.linkedin.com/sharing/share-offsite/">Share on LinkedIn</a></div><div class="ok" id="lok" aria-live="polite" style="text-align:end"></div></div></div></footer>
+<script>
+{
+ const say=(id,msg)=>{const el=document.getElementById(id);if(el){el.textContent=msg;setTimeout(()=>{el.textContent=''},2500)}};
+ const copy=async(text,id)=>{try{await navigator.clipboard.writeText(text);say(id,'Copied')}catch(e){say(id,'Copy was blocked: select the text and copy it manually')}};
+ const qb=document.getElementById('copyq');
+ if(qb)qb.addEventListener('click',()=>{const t=[...document.querySelectorAll('#questions li')].map((li,i)=>(i+1)+'. '+li.textContent).join('\n');copy(t,'qok')});
+ const lb=document.getElementById('copylink');
+ if(lb)lb.addEventListener('click',()=>copy(lb.dataset.url,'lok'));
+}
+</script>
+<script>
+(()=>{const here=location.href.split('#')[0];
+ const lb=document.getElementById('copylink'); if(lb) lb.dataset.url=here;
+ document.querySelectorAll('a[data-share]').forEach(a=>{a.href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(here)});
+})();
+</script>
+</body>
+</html>

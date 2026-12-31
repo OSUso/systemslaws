@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 33 Systems Laws and Principles, applied to Cybersecurity</title>
+<meta name="claude:search" content="The starting page for a series of explainers applying the 33 systems laws and principles from The Grammar of Systems to cybersecurity. It explains how the series was made with AI assistance, introduces systems thinking for security, lets you browse all laws by number, A to Z, systems theme or security area, with search, links the finished explainers and marks the rest as coming soon, and says who the series is by. Styled as a clean index of cards on a green banner.">
+<meta name="description" content="The 33 systems laws and principles from Patrick Hoverstadt’s The Grammar of Systems, each explained and applied to cybersecurity.">
+<meta property="og:title" content="The 33 Systems Laws and Principles, applied to Cybersecurity">
+<meta property="og:description" content="Systems thinking for security leaders and practitioners, one law at a time.">
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081022);--ink:light-dark(#0d1b3d,#e8eeff);--soft:light-dark(#4a5470,#a9b6d6);--mist:light-dark(#eaf0ff,#0e1a3a);--sig:#1f4fd8;--sigink:light-dark(#1f4fd8,#9db8ff);--onink:light-dark(#9db8ff,#1f4fd8);--line:light-dark(#d5def3,#1f2d55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0}
+p{margin:0 0 14px;max-width:68ch}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--sig);color:#ffffff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:clamp(24px,4vw,56px);align-items:center}
+.hfig{margin:0}
+.hfig img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.hfig figcaption{font-size:12px;line-height:1.4;margin-top:10px;color:#dbe5ff}
+@media(max-width:760px){.hfig{max-width:150px}}
+.kick{font-weight:600;margin-bottom:12px;color:#dbe5ff}
+.hero h1{font-size:clamp(38px,5.6vw,60px);margin-bottom:16px}
+.hero p{font-size:18px}
+.prog{font-family:"Space Grotesk",sans-serif}
+.prog .big{font-size:clamp(48px,7vw,80px);font-weight:700;line-height:1}
+.track{height:14px;background:rgba(255,255,255,.3);border-radius:8px;margin-top:12px;overflow:hidden}
+.track i{display:block;height:100%;background:#ffffff}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+nav{border-bottom:1px solid var(--line);padding-block:12px;padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;gap:22px;white-space:nowrap}
+nav a{color:var(--sigink);font-weight:600;text-decoration:none;flex:none;padding-block:10px}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <div class="kick">The Grammar of Systems · applied to cybersecurity</div>
+   <h1>The 33 Systems Laws and Principles, applied to Cybersecurity</h1>
+   <p>Patrick Hoverstadt’s <i>The Grammar of Systems</i> sets out 33 laws and principles for thinking like a systems thinker. This series takes them one at a time: what each law says, what it means in general, and what it means for the way we defend organisations.</p>
+  </div>
+  <figure class="hfig">
+   <img src="book.jpg" width="440" height="680" alt="Cover of The Grammar of Systems: From Order to Chaos and Back, by Patrick Hoverstadt">
+   <figcaption>Patrick Hoverstadt, <i>The Grammar of Systems</i> (SCiO Publications, 2022). Cover image © the author and publisher.</figcaption>
+  </figure>
+ </div>
+</header>
+<nav aria-label="Page navigation"><div class="wrap scroll"><a href="#origin">How this site came about</a><a href="#start">Start here</a><a href="#laws">All laws</a><a href="#about">About</a></div></nav>
+<style>
+#origin{background:var(--mist)}
+#origin .wrap{display:grid;grid-template-columns:minmax(0,1fr)}
+#origin figure{margin:0}
+#origin figure img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 6px 20px rgba(13,27,61,.25)}
+#origin figcaption{font-size:13px;line-height:1.45;margin-top:10px;color:var(--muted,inherit)}
+@media (max-width:720px){#origin .wrap{grid-template-columns:minmax(0,1fr)} #origin figure{max-width:180px}}
+#origin h2{font-size:clamp(22px,2.8vw,28px);margin-bottom:12px}
+#origin p{font-size:17px;max-width:72ch}
+#origin .sig{font-weight:600;color:var(--sigink);margin:4px 0 0}
+#origin a{color:var(--sigink);font-weight:600}
+</style>
+<section id="origin" class="band">
+ <div class="wrap">
+  <div>
+  <h2>How this site came about</h2>
+  <p>This site started while I was revisiting my <a href="https://www.linkedin.com/pulse/cybersecurity-lessons-from-grammar-systems-order-chaos-osama-salah/">2022 LinkedIn series</a> on <i>The Grammar of Systems</i>. Re-reading those posts, I kept discovering new connections between the laws and today’s security challenges, and realised I could expand on the work using AI.</p>
+  <p>So I did. I left most of the heavy lifting to AI: research, drafting, diagrams and building the pages. But I read everything it produced, corrected it, and kept adding my own perspectives and ideas along the way.</p>
+  <p class="sig">Osama Salah</p>
+  </div>
+ </div>
+</section>
+
+<style>
+#start .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:760px){#start .wrap{grid-template-columns:minmax(0,1fr)}}
+#start h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:16px}
+.how{background:var(--mist);border-radius:12px;padding:22px}
+.how h3{font-size:20px;margin-bottom:10px}
+.how ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:16px}
+</style>
+<section id="start" class="band">
+ <div class="wrap">
+  <div>
+   <h2>Start here: why systems thinking matters for security</h2>
+   <p>Security problems are rarely caused by one missing control. They come from how parts connect: boundaries drawn in the wrong place, feedback loops nobody watches, controls that can’t keep up with the variety of threats, governance that is too rigid or too loose.</p>
+   <p>Systems thinking gives names to these patterns. Once you can name them, you can spot them earlier, explain them to leadership, and design security that holds up as the organisation and the threat landscape change.</p>
+   <p>Browse the laws below by number, alphabetically, by systems theme or by security area, or search them. The numbers follow the book; the groupings are this series’ own. A good place to begin is the <a href="law-of-calling/index.html" style="color:var(--sigink);font-weight:600">Law of Calling</a>, because every other law assumes you have already decided what “the system” is.</p>
+  </div>
+  <div class="how">
+   <h3>How each explainer works</h3>
+   <ol>
+    <li>In brief: the law in three lines</li>
+    <li>From the book: the key quotes</li>
+    <li>The law explained in general</li>
+    <li>How it applies to cybersecurity</li>
+    <li>Questions to ask about your own organisation</li>
+    <li>Related laws, practical steps and sources</li>
+   </ol>
+  </div>
+ </div>
+</section>
+<style>
+.theme{padding-block:clamp(24px,3.5vw,44px);padding-inline:max(5vw,16px);border-top:1px solid var(--line)}
+.theme .th,.theme .grid{max-width:1240px;margin:0 auto}
+.th{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 40px;align-items:baseline;margin-bottom:18px!important}
+.th h2{font-size:clamp(22px,2.8vw,30px)}.th p{margin:0;color:var(--soft)}
+@media(max-width:760px){.th{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:8px;padding:18px 20px;border-radius:12px;background:var(--mist);color:inherit;text-decoration:none;min-height:150px}
+.card h3{font-size:19px}
+.card .n{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--soft);font-size:15px}
+.card .q{margin:0;font-size:15px;color:var(--soft);flex:1}
+.card .soon{font-size:14px;color:var(--soft)}
+.card.live{background:var(--ink);color:var(--bg)}
+.card.live .n,.card.live .q{color:inherit;opacity:.8}
+.card.live .go{color:var(--onink);font-weight:600}
+.card.live:hover,.card.live:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+</style>
+<style>
+#laws .wrap{display:grid;gap:18px}
+#laws h2{font-size:clamp(26px,3.4vw,38px)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.seg{display:flex;flex-wrap:wrap;gap:6px;background:var(--mist);padding:6px;border-radius:12px}
+.seg button{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sig);color:#ffffff}
+.seg button:focus-visible,#q:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+#q{font:16px Inter,sans-serif;min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:min(100%,320px)}
+.lst{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lst li{border-bottom:1px solid var(--line)}
+.lst a,.lst div{display:grid;grid-template-columns:minmax(0,64px) minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,150px);gap:6px 18px;align-items:baseline;padding:14px 4px;color:inherit;text-decoration:none}
+.lst a:hover,.lst a:focus-visible{background:var(--mist);outline:none}
+.lst .n{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--soft)}
+.lst b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.lst .q{color:var(--soft);font-size:15px}
+.lst .st{font-size:14px;color:var(--soft);text-align:end}
+.lst a .st{color:var(--sigink);font-weight:600}
+@media(max-width:700px){.lst a,.lst div{grid-template-columns:minmax(0,48px) minmax(0,1fr)}.lst .q,.lst .st{grid-column:2;text-align:start}}
+.grp{margin-top:10px}
+.grp+.grp{margin-top:34px}
+.th{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 40px;align-items:baseline;margin-bottom:16px}
+.th h3{font-size:clamp(20px,2.4vw,26px)}.th p{margin:0;color:var(--soft)}
+@media(max-width:760px){.th{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:8px;padding:18px 20px;border-radius:12px;background:var(--mist);color:inherit;text-decoration:none;min-height:150px}
+.card h4{font:700 19px/1.15 "Space Grotesk",sans-serif;margin:0}
+.card .n{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--soft);font-size:15px}
+.card .q{margin:0;font-size:15px;color:var(--soft);flex:1}
+.card .soon{font-size:14px;color:var(--soft)}
+.card.live{background:var(--ink);color:var(--bg)}
+.card.live .n,.card.live .q{color:inherit;opacity:.8}
+.card.live .go{color:var(--onink);font-weight:600}
+.card.live:hover,.card.live:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.note{font-size:14px;color:var(--soft);margin:0}
+.empty{padding:24px 0;color:var(--soft)}
+</style>
+<section id="laws" class="band" style="border-top:1px solid var(--line)">
+ <div class="wrap">
+  <h2>All 33 laws</h2>
+  <div class="ctl">
+   <div class="seg" role="group" aria-label="View the laws">
+    <button type="button" id="v-number" data-v="number" aria-pressed="true">By number</button>
+    <button type="button" id="v-az" data-v="az" aria-pressed="false">A to Z</button>
+    <button type="button" id="v-theme" data-v="theme" aria-pressed="false">By systems theme</button>
+    <button type="button" id="v-area" data-v="area" aria-pressed="false">By security area</button>
+   </div>
+   <input id="q" type="search" placeholder="Search laws and quotes" aria-label="Search laws and quotes">
+  </div>
+  <p class="note" id="vnote">All laws in the book’s order. Laws 19 and 20, the two Black Box Principles, share one entry.</p>
+  <div id="out" aria-live="polite"></div>
+ </div>
+</section>
+<style>
+#about{background:var(--ink);color:var(--bg)}
+#about .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:760px){#about .wrap{grid-template-columns:minmax(0,1fr)}}
+#about h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:16px}
+#about a{color:var(--onink)}
+#about ul{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--onink);background:transparent;color:var(--onink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover,.btn:focus-visible{background:var(--onink);color:var(--ink);outline:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.ok{font-size:14px;color:var(--onink);min-height:20px;margin-top:6px}
+</style>
+<section id="about" class="band">
+ <div class="wrap">
+  <div>
+   <h2>About this series</h2>
+   <p>By Osama Salah. The series grew out of a three-part set of LinkedIn articles written while reading the book in 2022, and later posts on requisite variety and security metrics. Each explainer builds on those notes, with broader cybersecurity practice and sources added.</p>
+   <p>The quotations shown on each explainer are taken from Patrick Hoverstadt’s <i>The Grammar of Systems</i> (SCiO Publications, 2022). They are used only to comment on and discuss the book, and all rights in them remain with the author and publisher. Other quoted sources are credited where they appear; everything else is the series’ own commentary.</p>
+   <div class="acts"><button class="btn" id="copylink" type="button" data-url="index.html">Copy link</button><a class="btn" data-share href="https://www.linkedin.com/sharing/share-offsite/">Share on LinkedIn</a></div>
+   <div class="ok" id="lok" aria-live="polite"></div>
+  </div>
+  <div>
+   <h3 style="margin-bottom:10px">The book and the original articles</h3>
+   <ul>
+    <li>Hoverstadt, P. (2022). <i>The Grammar of Systems: From Order to Chaos &amp; Back.</i> SCiO Publications. <a href="https://www.systemspractice.org/resources/grammar-systems-order-chaos-back">systemspractice.org</a></li>
+    <li>Salah, O. (2022). Cybersecurity Lessons from “The Grammar of Systems”: <a href="https://www.linkedin.com/pulse/cybersecurity-lessons-from-grammar-systems-order-chaos-osama-salah/">Part 1</a>, <a href="https://www.linkedin.com/pulse/cybersecurity-lessons-from-grammar-systems-order-chaos-osama-salah-1f/">Part 2</a>, <a href="https://www.linkedin.com/pulse/cybersecurity-lessons-from-grammar-systems-order-chaos-osama-salah-2f/">Part 3</a>. LinkedIn.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+<script>
+{
+ const DATA=[{"k": 1, "n": "1", "name": "The Law of Calling", "q": "\"Difference creates boundaries and boundaries create differences.\"", "url": "law-of-calling/index.html"}, {"k": 2, "n": "2", "name": "Viability Principle", "q": "\"A systems viability depends on how well it can balance autonomy with cohesion and stability with change over time.\"", "url": "viability/index.html"}, {"k": 3, "n": "3", "name": "Homeostasis Principle", "q": "\"A system will be stable if all its key variables remain within their physiological limits.\"", "url": "homeostasis/index.html"}, {"k": 4, "n": "4", "name": "Systems Stability Principle", "q": "\"Systems are patterns that are recognizable over several observations.\"", "url": "systems-stability/index.html"}, {"k": 5, "n": "5", "name": "Law of Requisite Variety (or Ashby's Law)", "q": "\"How well any system manages depends on how well it matches the variety it faces.\"", "url": "requisite-variety/index.html"}, {"k": 6, "n": "6", "name": "1st Circular Causality Principle", "q": "\"Positive feedback drives state change.\"", "url": "circular-causality-1/index.html"}, {"k": 7, "n": "7", "name": "2nd Circular Causality Principle", "q": "\"Negative feedback drives stability.\"", "url": "circular-causality-2/index.html"}, {"k": 8, "n": "8", "name": "The Law of Crossing", "q": "\"Crossing a boundary is a change of state.\"", "url": "law-of-crossing/index.html"}, {"k": 9, "n": "9", "name": "Network Power Law (known as Metcalfe's Law)", "q": "\"Structural complexity goes up exponentially with the number of elements.\"", "url": "network-power-law/index.html"}, {"k": 10, "n": "10", "name": "System Survival Theorem", "q": "\"Systems fail if their environment consistently changes more than the system.\"", "url": "system-survival/index.html"}, {"k": 11, "n": "11", "name": "System Resonance Principle", "q": "\"Resonance occurs because of similarities in systems.\"", "url": "system-resonance/index.html"}, {"k": 12, "n": "12", "name": "Power Structuration Theorem", "q": "\"A system has optimal agency when its needs for agency are balanced with those of its sub-systems.\"", "url": "power-structuration/index.html"}, {"k": 13, "n": "13", "name": "Conservation of Adaptation Principle", "q": "\"Change is the only constant in the relationship between a system and its environment.\"", "url": "conservation-of-adaptation/index.html"}, {"k": 14, "n": "14", "name": "Darkness Principle", "q": "\"There is always something about a system you can't know.\"", "url": "darkness-principle/index.html"}, {"k": 15, "n": "15", "name": "Adam's 3rd Law", "q": "\"A system's overall risk depends on balancing the risk across levels of the system.\"", "url": "adams-3rd-law/index.html"}, {"k": 16, "n": "16", "name": "Self-Organized Criticality", "q": "\"Systems whose dynamics drive the system to collapse\"", "url": "self-organized-criticality/index.html"}, {"k": 17, "n": "17", "name": "Complexity Instability Principle", "q": "\"systems with too many active dependencies between their parts tend to become incipiently unstable.\"", "url": "complexity-instability/index.html"}, {"k": 18, "n": "18", "name": "Order Osmosis Principle", "q": "\"Sub-systems tend to migrate from less ordered to more ordered systems.\"", "url": "order-osmosis/index.html"}, {"k": 19, "n": "19–20", "name": "The Two Black Box Principles", "q": "\"The outputs of a black box are predictable\"", "url": "black-box-principles/index.html"}, {"k": 21, "n": "21", "name": "Self-organising Principle", "q": "", "url": "self-organising/index.html"}, {"k": 22, "n": "22", "name": "Law of Reciprocity of Connections", "q": "\"If 'A' connects to 'B', then 'B' also connects to 'A'.\"", "url": "reciprocity-of-connections/index.html"}, {"k": 23, "n": "23", "name": "Redundancy of Potential Command Principle", "q": "\"Your ability to be effective in complex situations depends on the bringing together the right mix of information.\"", "url": "redundancy-of-potential-command/index.html"}, {"k": 24, "n": "24", "name": "Root Structuring Theorem", "q": "\"Structuring a system to have the same number of sub-systems at each level reduces its complexity.\"", "url": "root-structuring/index.html"}, {"k": 25, "n": "25", "name": "Structural Viability Theorem", "q": "\"A system has optimal viability when its change rate / environmental change rate is similar to that of its sub-systems\"", "url": "structural-viability/index.html"}, {"k": 26, "n": "26", "name": "Steady State Principle", "q": "\"Stability of the system depends on the level of stability of its sub-systems and vice versa.\"", "url": "steady-state/index.html"}, {"k": 27, "n": "27", "name": "Law of Sufficient Complexity", "q": "\"The system does what it does because it is what it is.\"", "url": "sufficient-complexity/index.html"}, {"k": 28, "n": "28", "name": "Fractal Principle", "q": "\"Systems replicate their own form.\"", "url": "fractal-principle/index.html"}, {"k": 29, "n": "29", "name": "Relaxation Time Principle", "q": "\"A system that is repeatedly shocked at shorter intervals than its recovery time may never stabilize.\"", "url": "relaxation-time/index.html"}, {"k": 30, "n": "30", "name": "Scaling Stasis Principle", "q": "\"The more complex a systems is, the more constraints it has.\"", "url": "scaling-stasis/index.html"}, {"k": 31, "n": "31", "name": "Conant-Ashby Theorem", "q": "", "url": "conant-ashby/index.html"}, {"k": 32, "n": "32", "name": "Feedback Dominance Theorem", "q": "\"Loops with strong feedback will take you where they take you, irrespective of the size of the input.\"", "url": "feedback-dominance/index.html"}, {"k": 33, "n": "33", "name": "Principle of Emergence", "q": "\"The whole is more than the sum of its parts.\"", "url": "principle-of-emergence/index.html"}], GROUPS={"theme": [{"t": "Boundaries and connections", "d": "How we define a system, and what happens at and across its edges.", "ks": [1, 8, 11, 18, 22]}, {"t": "Structure and organisation", "d": "How systems are built from parts, and how power, autonomy and form are shared between levels.", "ks": [2, 12, 15, 21, 23, 24, 25, 28]}, {"t": "Stability and survival", "d": "What keeps a system alive and recognisable as its environment changes.", "ks": [3, 4, 10, 13, 26]}, {"t": "Feedback and dynamics", "d": "How loops of cause and effect drive escalation, correction and collapse.", "ks": [6, 7, 16, 29, 32]}, {"t": "Variety, complexity and knowledge", "d": "Why complex systems need matching complexity to manage them, and why they can never be fully known.", "ks": [5, 9, 14, 17, 19, 27, 30, 31, 33]}], "area": [{"t": "Governance and organisation", "d": "Decision rights, structure, alignment with the business and how authority is shared.", "ks": [2, 11, 12, 21, 23, 24, 25, 28]}, {"t": "Architecture and scope", "d": "What is in the system, how it connects, and how complexity grows with it.", "ks": [1, 8, 9, 17, 18, 22, 30]}, {"t": "Operations, detection and response", "d": "Monitoring, feedback, incidents and recovery in day-to-day defence.", "ks": [3, 4, 6, 7, 16, 29, 32]}, {"t": "Risk, models and decisions", "d": "How we model, measure and decide under uncertainty.", "ks": [14, 15, 19, 27, 31]}, {"t": "Resilience and adaptation", "d": "Keeping pace with threats and surviving change.", "ks": [5, 10, 13, 26, 33]}]};
+ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const NOTES={number:'All laws in the book’s order. Laws 19 and 20, the two Black Box Principles, share one entry.',az:'All laws alphabetically, ignoring a leading “The”.',theme:'Grouped by the kind of systems idea each law describes. The grouping is this series’ own, not the book’s.',area:'Grouped by the area of security practice where each law matters most. The grouping is this series’ own.'};
+ const byK=Object.fromEntries(DATA.map(d=>[d.k,d]));
+ const out=document.getElementById('out'),q=document.getElementById('q'),note=document.getElementById('vnote');
+ const btns=[...document.querySelectorAll('.seg button')];
+ let view='number';
+ try{const s=localStorage.getItem('laws-view');if(NOTES[s])view=s}catch(e){}
+ const h=location.hash.replace('#view-','');if(NOTES[h])view=h;
+ const match=(d,t)=>!t||(d.name+' '+d.q+' '+d.n).toLowerCase().includes(t);
+ const row=d=>{const inner=`<span class="n">${esc(d.n)}</span><b>${esc(d.name)}</b><span class="q">${esc(d.q)}</span><span class="st">${d.url?'Read the explainer →':'Coming soon'}</span>`;return `<li>${d.url?`<a href="${esc(d.url)}">${inner}</a>`:`<div>${inner}</div>`}</li>`};
+ const card=d=>{const inner=`<span class="n">Law ${esc(d.n)}</span><h4>${esc(d.name)}</h4>${d.q?`<p class="q">${esc(d.q)}</p>`:''}`;return d.url?`<a class="card live" href="${esc(d.url)}">${inner}<span class="go">Read the explainer →</span></a>`:`<div class="card">${inner}<span class="soon">Coming soon</span></div>`};
+ const sortName=d=>d.name.replace(/^The /,'').toLowerCase();
+ function render(){
+  const t=q.value.trim().toLowerCase();
+  btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===view)));
+  note.textContent=NOTES[view];
+  let html='';
+  if(view==='number'||view==='az'){
+   let list=DATA.filter(d=>match(d,t));
+   if(view==='az')list=[...list].sort((a,b)=>sortName(a).localeCompare(sortName(b)));
+   html=list.length?`<ol class="lst">${list.map(row).join('')}</ol>`:'';
+  }else{
+   html=GROUPS[view].map(g=>{const ds=g.ks.map(k=>byK[k]).filter(d=>match(d,t));return ds.length?`<div class="grp"><div class="th"><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></div><div class="grid">${ds.map(card).join('')}</div></div>`:''}).join('');
+  }
+  out.innerHTML=html||'<p class="empty">No laws match that search.</p>';
+ }
+ btns.forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;try{localStorage.setItem('laws-view',view)}catch(e){}render()}));
+ q.addEventListener('input',render);
+ render();
+ const b=document.getElementById('copylink'),o=document.getElementById('lok');
+ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.url);o.textContent='Copied'}catch(e){o.textContent='Copy was blocked: copy the address from the browser instead'}setTimeout(()=>{o.textContent=''},2500)});
+}
+</script>
+<script>
+(()=>{const here=location.href.split('#')[0];
+ const lb=document.getElementById('copylink'); if(lb) lb.dataset.url=here;
+ document.querySelectorAll('a[data-share]').forEach(a=>{a.href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(here)});
+})();
+</script>
+</body>
+</html>

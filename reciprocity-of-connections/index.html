@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Law of Reciprocity of Connections</title>
+<meta name="claude:search" content="An explainer page on the The Law of Reciprocity of Connections, law 22 of the 33 systems laws in The Grammar of Systems, applied to cybersecurity. It has a short summary, quotes from the book, a general explanation, the cybersecurity application, questions to ask about your own organisation, related laws and a source list. Styled as a clean technical essay on a green banner, with links to the series index and neighbouring laws.">
+<meta name="description" content="Every relationship is reciprocal: if A connects to B, B connects to A, and whatever goes out, something comes back. In security, controls provoke responses, from resentment and workarounds to activity moving to personal devices, that can undermine the control.">
+<meta property="og:title" content="The Law of Reciprocity of Connections: systems thinking for cybersecurity">
+<meta property="og:description" content="If A connects to B, then B also connects to A.">
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081022);--ink:light-dark(#0d1b3d,#e8eeff);--soft:light-dark(#4a5470,#a9b6d6);--mist:light-dark(#eaf0ff,#0e1a3a);--sig:#1f4fd8;--sigink:light-dark(#1f4fd8,#9db8ff);--onink:light-dark(#9db8ff,#1f4fd8);--warn:light-dark(#ffe5de,#3a160d);--line:light-dark(#d5def3,#1f2d55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:18px}h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 14px;max-width:68ch}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sig);color:#ffffff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kick{font-weight:600;margin-bottom:12px;color:#dbe5ff}
+.hero h1{font-size:clamp(40px,6vw,64px);margin-bottom:18px}
+.lead{font-family:"Space Grotesk",sans-serif;font-size:clamp(20px,2.3vw,26px);line-height:1.3;font-weight:500;max-width:30ch}
+.src{margin-top:14px;font-size:15px;color:#dbe5ff}
+.fig{background:#f5f8ff;border-radius:14px;padding:10px;margin:0}
+.fig svg{display:block;width:100%;height:auto}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+nav{border-bottom:1px solid var(--line);padding-block:12px}
+nav .wrap{display:flex;gap:22px;white-space:nowrap}
+nav a{color:var(--sigink);font-weight:600;text-decoration:none;flex:none;padding-block:10px}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <div class="kick">Systems law 22 of 33 · The Grammar of Systems</div>
+   <h1>The Law of Reciprocity of Connections</h1>
+   <p class="lead">If A connects to B, then B also connects to A.</p>
+   <p class="src">Every relationship runs both ways: whatever goes out, something comes back.</p>
+  </div>
+  <figure class="fig"><svg viewBox="0 0 560 380" role="img" aria-label="Diagram of a loop between a security control and the staff response, showing that each affects the other."><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f4fd8"/></marker><marker id="ahv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff5a36"/></marker></defs><rect width="560" height="380" rx="10" fill="#e8eeff"/><rect x="60" y="150" width="150" height="70" rx="8" fill="#ffffff" stroke="#c9d3ea" stroke-width="2"/><text x="135.0" y="190.0" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#0d1b3d" text-anchor="middle">Security control</text><rect x="350" y="150" width="150" height="70" rx="8" fill="#ffffff" stroke="#c9d3ea" stroke-width="2"/><text x="425.0" y="190.0" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#0d1b3d" text-anchor="middle">Staff response</text><path d="M210 165 C260 95 300 95 350 165" fill="none" stroke="#1f4fd8" stroke-width="4" marker-end="url(#ah)"/><path d="M350 205 C300 275 260 275 210 205" fill="none" stroke="#1f4fd8" stroke-width="4" marker-end="url(#ah)"/><circle cx="280" cy="185" r="30" fill="#1f4fd8"/><text x="280" y="197" font-family="Inter,sans-serif" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle">↔</text><text x="280" y="48" font-family="Inter,sans-serif" font-size="18" font-weight="700" fill="#0d1b3d" text-anchor="middle">Every connection runs both ways</text><text x="280" y="330" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#163a9e" text-anchor="middle">What goes out comes back</text></svg></figure>
+ </div>
+</header>
+
+<nav aria-label="Page navigation"><div class="wrap scroll"><a href="../index.html">← All 33 laws</a><a href="../self-organising/index.html">← Previous: Self-Organising Principle</a><a href="../redundancy-of-potential-command/index.html">Next: Redundancy of Potential Command Principle →</a><a href="#brief">In brief</a><a href="#quotes">From the book</a><a href="#law">Explained</a><a href="#cyber">In cybersecurity</a><a href="#questions">Questions to ask</a><a href="#related">Related laws</a><a href="#do">What to do</a><a href="#refs">Sources</a></div></nav>
+<style>
+nav{padding-inline:max(5vw,16px)}
+.brief{background:var(--bg);border-bottom:1px solid var(--line)}
+.brief h2{font-size:clamp(22px,2.6vw,28px)}
+.bl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 32px}
+.bl p{border-top:3px solid var(--sig);padding-top:12px;margin:0;font-size:17px;font-weight:600;line-height:1.45}
+.bl.b4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.bl.b4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.bl.b4{grid-template-columns:minmax(0,1fr)}}
+.ainote{font-size:14px;line-height:1.5;color:var(--soft);background:var(--mist);border-left:3px solid var(--sig);border-radius:6px;padding:10px 14px;margin:0 0 18px;max-width:72ch}
+.bl .bk{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sigink);margin-bottom:6px}
+.sechead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--sig);background:transparent;color:var(--sigink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover,.btn:focus-visible{background:var(--sig);color:#ffffff;outline:none}
+.qs{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.qs li{background:var(--mist);border-radius:12px;padding:16px 18px 16px 50px;position:relative;font-size:16px}
+.qs li::before{content:"?";position:absolute;left:16px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--sig);color:#ffffff;font:700 15px/24px "Space Grotesk",sans-serif;text-align:center}
+#practice{background:var(--mist)}
+.fw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
+.fw>div{background:var(--bg);border-radius:12px;padding:22px}
+.fw ul{list-style:none;margin:10px 0 0;padding:0}
+.fw li{display:grid;grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.fw li b{font-family:"Space Grotesk",sans-serif;color:var(--sigink);font-size:16px}
+.fw small{display:block;color:var(--soft);font-size:14px}
+.note{font-size:15px;color:var(--soft);margin-top:16px}
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.rel a,.rel div{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:12px;background:var(--mist);color:inherit;text-decoration:none;font-size:15px}
+.rel a{background:var(--ink);color:var(--bg)}
+.rel a:hover,.rel a:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.rel b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.rel span.n{font-weight:700;color:var(--soft)}.rel a span.n{color:var(--onink)}
+.rel em{font-style:normal;font-size:13px;color:var(--soft)}.rel a em{color:var(--onink)}
+.rrows{display:grid;gap:12px}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.rl{background:var(--ink);color:var(--bg);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.rl .n{font-weight:700;font-size:14px;color:var(--onink)}
+.rl b{font-family:"Space Grotesk",sans-serif;font-size:19px;line-height:1.2}
+.rl .lw{font-family:"Space Grotesk",sans-serif;font-size:15px;line-height:1.4;font-weight:500;opacity:.9}
+.rl a{color:var(--onink);font-size:14px;font-weight:600;text-decoration:none;margin-top:auto;min-height:24px}
+.rl a:hover,.rl a:focus-visible{text-decoration:underline}
+.rl em{font-style:normal;font-size:13px;opacity:.7;margin-top:auto}
+.rc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);background:var(--bg)}
+.rc>div{padding:18px 20px;font-size:15px;line-height:1.55}
+.rc i{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--sigink);margin-bottom:4px}
+.rc .df{background:var(--mist)}
+@media(max-width:820px){.rr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.rc{grid-template-columns:minmax(0,1fr)}}
+.relintro{max-width:70ch;margin:-6px 0 18px;color:var(--soft)}
+.rel .lk{display:block;line-height:1.5}
+.rel .lk i{display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.02em;opacity:.75;margin-bottom:1px}
+.rel .df{border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 22%,transparent);padding-top:8px;margin-top:2px}
+.rel em{margin-top:auto}
+.rel .lw{font-family:"Space Grotesk",sans-serif;font-size:15px;line-height:1.4;font-weight:500;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,currentColor 8%,transparent)}
+#refs ol{margin:0;padding-left:22px;display:grid;gap:10px;max-width:90ch;font-size:15px}
+#refs a{color:var(--sigink);overflow-wrap:anywhere}
+#refs h3{margin:28px 0 10px}
+footer{background:var(--mist);border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+footer p{font-size:15px;margin:0 0 8px}
+footer .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}footer .acts{justify-content:flex-start}}
+.ok{font-size:14px;color:var(--sigink);min-height:20px}
+</style>
+<section id="brief" class="band brief"><div class="wrap"><h2>In brief</h2><div class="bl b4"><p><span class="bk">The law</span>Every relationship is reciprocal: if A connects to B, B connects to A, and whatever goes out, something comes back.</p><p><span class="bk">Everyday example</span>Raise your voice at a colleague and something comes back: silence, resentment or an argument. Every connection carries a return, whether or not you intended one.</p><p><span class="bk">In cybersecurity</span>In security, controls provoke responses, from resentment and workarounds to activity moving to personal devices, that can undermine the control.</p><p><span class="bk">What to do</span>Anticipate the response, keep feedback channels open, and design controls with the return in mind.</p></div></div></section>
+
+
+<style>
+#quotes .q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+blockquote{margin:0;padding:20px 22px;background:var(--mist);border-radius:12px;font-size:17px}
+blockquote.big{grid-column:1/-1;background:var(--ink);color:var(--bg);font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:500}
+</style>
+<section id="quotes" class="band">
+ <div class="wrap">
+  <h2>From the book</h2>
+  <div class="q">
+   <blockquote class="big">“If ‘A’ connects to ‘B’, then ‘B’ also connects to ‘A’.”</blockquote>
+   <blockquote>“The Law of Reciprocity of Connections asks us to consider that instead of looking at any relationship unilateral, to see it bilateral, as reciprocal, as a loop.”</blockquote><blockquote>“In every case  you have to assume there is a reciprocal relationship and that for whatever goes out, you can expect something to come back.”</blockquote><blockquote>“The shift from thinking linear causality to affective loops is a profound one.”</blockquote><blockquote>“The biggest implication is that we don’t live in a world where our actions don’t have consequences for us.”</blockquote>
+  </div>
+  <p style="margin-top:16px;color:var(--soft);font-size:15px">Patrick Hoverstadt, <i>The Grammar of Systems: From Order to Chaos &amp; Back</i></p>
+ </div>
+</section>
+
+<style>
+#law{background:var(--mist)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;margin-top:28px}
+.pt{background:var(--bg);border-radius:12px;padding:20px}
+.pt p{font-size:16px;margin:0}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:24px}
+.vs div{border-radius:12px;padding:16px 18px;font-size:16px}
+.vs b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px;margin-bottom:4px}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="law" class="band">
+ <div class="wrap">
+  <h2>Relationships are loops, not one-way lines</h2>
+  <div class="two"><div><p>The law asks us to stop seeing relationships as one-way and to see them as reciprocal: as loops. If A affects B, then B also affects A, and whatever goes out, something comes back.</p><p>Hoverstadt calls the shift from linear causality to thinking in loops a profound one.</p></div><div><p>Its biggest implication is uncomfortable: we do not live in a world where our actions lack consequences for us. Every intervention invites a response.</p><p>The response may be delayed, indirect or invisible at first, but assuming there will be none is almost always wrong.</p></div></div>
+  <div class="vs"><div style="background:var(--warn)"><b>One-way thinking</b>Security imposes a rule and assumes behaviour changes as intended.</div><div style="background:var(--bg)"><b>Reciprocal thinking</b>Security expects a response, watches for it, and designs the rule with that response in mind.</div></div>
+  <div class="pts"><div class="pt"><h3>Every action invites a reaction</h3><p>Whatever you send into a relationship, expect something back.</p></div><div class="pt"><h3>Responses can be indirect</h3><p>The return may come from a different direction, later, or through a different channel.</p></div><div class="pt"><h3>Suppressed feedback still exists</h3><p>If you shut down the visible response, it finds another route.</p></div><div class="pt"><h3>Loops can be designed</h3><p>Anticipating the return lets you shape it instead of being surprised by it.</p></div></div>
+ </div>
+</section>
+
+<style>
+.cy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px;margin-top:28px}
+.cy h3{font-size:22px;margin-bottom:10px}
+.cy p{font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:22px 0 30px}
+.steps div{border-radius:12px;padding:14px 16px;font-size:15px;background:var(--mist)}
+.steps b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;color:var(--sigink);margin-bottom:2px}
+</style>
+<section id="cyber" class="band">
+ <div class="wrap">
+  <h2>In cybersecurity: every control gets a response</h2>
+  <p>Security controls are connections between the security function and the people they affect. Those people respond, and the response comes back into the security system, sometimes undermining the control itself. We need to look out for that feedback, and avoid suppressing it.</p>
+  
+  
+  <div class="cy"><div><h3>Forced training breeds resentment</h3><p>We can force staff to take awareness training, but they may come to resent it and listen less to future security messages. The training sent one message; the response sent another back.</p></div><div><h3>Unjustifiable password rules</h3><p>Rules that are hard to justify lead people to construct predictable, insecure passwords that still comply. The control and the behaviour it provokes form a loop that weakens security.</p></div><div><h3>Start data loss prevention gently</h3><p>When deploying data loss prevention, you can start with very restrictive policies, or with more relaxed ones that let staff give feedback and give you insight into how data really moves. The second keeps the loop open.</p></div><div><h3>Heavy-handed monitoring drives activity away</h3><p>Jumping to restrictive blocking, questioning staff or cutting access can push people onto personal devices and connections. You lose the visibility you had, and the risk moves somewhere you cannot see.</p></div><div><h3>Supply chains are reciprocal</h3><p>Every connection you open to a supplier is also a connection from the supplier to you. Access granted outward is an attack path inward.</p></div></div>
+ </div>
+</section>
+
+<section id="questions" class="band"><div class="wrap"><div class="sechead"><h2>Questions to ask about your organisation</h2><div><button class="btn" id="copyq" type="button">Copy the questions</button><div class="ok" id="qok" aria-live="polite"></div></div></div><ol class="qs"><li>How do staff actually feel about our mandatory security training?</li><li>Which of our rules are complied with in ways that defeat their purpose?</li><li>Did our last restrictive control move activity somewhere we can no longer see?</li><li>How do people tell us a control is not working, and what happens when they do?</li><li>Which supplier connections give them a path into us?</li><li>Where did we assume a one-way effect and get a surprise back?</li></ol></div></section>
+<section id="related" class="band"><div class="wrap"><h2>Related laws</h2><p class="relintro">Some of these laws can sound alike. Each row shows how the law connects to the Law of Reciprocity of Connections, and what it adds that this one does not. The closest come first.</p><div class="rrows"><article class="rr"><div class="rl"><span class="n">Law 6</span><b>1st Circular Causality Principle</b><span class="lw">“Positive feedback drives state change.”</span><a href="../circular-causality-1/index.html">Read the explainer →</a></div><div class="rc"><div><i>Connection</i>Both treat relationships as loops.</div><div class="df"><i>The difference</i>Reciprocity is the basic point that every connection runs both ways. The 1st Circular Causality Principle is about loops that then amplify change.</div></div></article><article class="rr"><div class="rl"><span class="n">Law 32</span><b>Feedback Dominance Theorem</b><span class="lw">“Loops with strong feedback will take you where they take you, irrespective of the size of the input.”</span><a href="../feedback-dominance/index.html">Read the explainer →</a></div><div class="rc"><div><i>Connection</i>Both concern what comes back.</div><div class="df"><i>The difference</i>Reciprocity says there will always be a response. Feedback Dominance says strong feedback can decide the outcome on its own.</div></div></article><article class="rr"><div class="rl"><span class="n">Law 8</span><b>Law of Crossing</b><span class="lw">“Crossing a boundary is a change of state.”</span><a href="../law-of-crossing/index.html">Read the explainer →</a></div><div class="rc"><div><i>Connection</i>Both concern what passes across a boundary.</div><div class="df"><i>The difference</i>Reciprocity is about the return path. Crossing is about the change of state at the line itself.</div></div></article><article class="rr"><div class="rl"><span class="n">Law 11</span><b>System Resonance Principle</b><span class="lw">“Resonance occurs because of similarities in systems.”</span><a href="../system-resonance/index.html">Read the explainer →</a></div><div class="rc"><div><i>Connection</i>Both concern relationships between systems.</div><div class="df"><i>The difference</i>Reciprocity is about responses coming back. Resonance is about whether communication can flow in the first place.</div></div></article></div></div></section>
+<style>
+#do{background:var(--ink);color:var(--bg)}
+#do ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+#do li{border-top:3px solid var(--onink);padding-top:12px;font-size:16px}
+.short{margin-top:40px;font-family:"Space Grotesk",sans-serif;font-size:clamp(20px,2.4vw,28px);line-height:1.3;max-width:46ch}
+.short b{color:var(--onink)}
+</style>
+<section id="do" class="band">
+ <div class="wrap">
+  <h2>What to do with it</h2>
+  <ol><li>Before introducing a control, predict how people will respond to it.</li><li>Roll out restrictive controls gradually, gathering feedback first.</li><li>Keep feedback channels open: never punish people for telling you a control does not work.</li><li>Watch for behaviour moving out of sight after a crackdown.</li><li>Treat every outbound connection as an inbound one too.</li></ol>
+  <p class="short">Security never acts on people without people acting back. <b>Expect the response, keep the loop visible, and design for what comes back.</b></p>
+ </div>
+</section>
+
+<section id="refs" class="band"><div class="wrap"><h2>Sources and references</h2><p class="ainote">These references were compiled with the help of AI. They have been reviewed, but some details, such as page numbers, editions or links, may be inaccurate. Please check a source before you rely on or cite it.</p><ol><li>Hoverstadt, P. (2022). <i>The Grammar of Systems: From Order to Chaos &amp; Back.</i> SCiO Publications. ISBN 979-8414307754. (A second edition, <i>The Grammar of Systems II</i>, followed in 2025.) <a href="https://www.systemspractice.org/resources/grammar-systems-order-chaos-back">https://www.systemspractice.org/resources/grammar-systems-order-chaos-back</a></li><li>Senge, P. M. (1990). <i>The Fifth Discipline: The Art and Practice of the Learning Organization.</i> New York: Doubleday.</li><li>Meadows, D. H. (2008). <i>Thinking in Systems: A Primer.</i> White River Junction, VT: Chelsea Green.</li></ol><h3>Further reading</h3><ol><li>Salah, O. (2022). Cybersecurity Lessons from “The Grammar of Systems” (Part 2 of 3). LinkedIn. <a href="https://www.linkedin.com/pulse/cybersecurity-lessons-from-grammar-systems-order-chaos-osama-salah-1f/">https://www.linkedin.com/pulse/cybersecurity-lessons-from-grammar-systems-order-chaos-osama-salah-1f/</a></li></ol></div></section>
+<footer class="band"><div class="wrap"><div><p><b>By Osama Salah.</b> Part of a series applying the 33 systems laws and principles from Patrick Hoverstadt’s <i>The Grammar of Systems</i> to cybersecurity.</p><p>The quotations under “From the book” are taken from Patrick Hoverstadt’s <i>The Grammar of Systems</i> (SCiO Publications, 2022). They are used here only to comment on and discuss the book, and all rights in them remain with the author and publisher. Other quoted sources are credited where they appear; everything else on this page is the series’ own commentary.</p></div><div><div class="acts"><a class="btn" href="../index.html">All 33 laws</a><button class="btn" id="copylink" type="button" data-url="../reciprocity-of-connections/index.html">Copy link</button><a class="btn" data-share href="https://www.linkedin.com/sharing/share-offsite/">Share on LinkedIn</a></div><div class="ok" id="lok" aria-live="polite" style="text-align:end"></div></div></div></footer>
+<script>
+{
+ const say=(id,msg)=>{const el=document.getElementById(id);if(el){el.textContent=msg;setTimeout(()=>{el.textContent=''},2500)}};
+ const copy=async(text,id)=>{try{await navigator.clipboard.writeText(text);say(id,'Copied')}catch(e){say(id,'Copy was blocked: select the text and copy it manually')}};
+ const qb=document.getElementById('copyq');
+ if(qb)qb.addEventListener('click',()=>{const t=[...document.querySelectorAll('#questions li')].map((li,i)=>(i+1)+'. '+li.textContent).join('\n');copy(t,'qok')});
+ const lb=document.getElementById('copylink');
+ if(lb)lb.addEventListener('click',()=>copy(lb.dataset.url,'lok'));
+}
+</script>
+<script>
+(()=>{const here=location.href.split('#')[0];
+ const lb=document.getElementById('copylink'); if(lb) lb.dataset.url=here;
+ document.querySelectorAll('a[data-share]').forEach(a=>{a.href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(here)});
+})();
+</script>
+</body>
+</html>
